@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.PizzeriaApp" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#171310</item>
+        <item name="android:colorAccent">#FFB17E</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>
