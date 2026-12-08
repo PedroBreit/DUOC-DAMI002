@@ -1,4 +1,0 @@
-Vista de tamaño tableta simulada en el AVD Pixel 7 Pro
-API: 37
-Resolución: Physical size: 1440x3120 Override size: 1600x2560
-Densidad: Physical density: 560 Override density: 240
