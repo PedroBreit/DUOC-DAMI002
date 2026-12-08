@@ -1,60 +1,55 @@
-# PizzaApp · Semana 8
+# PizzaApp
 
-Aplicación Android para gestionar el catálogo, los clientes, el inventario y el despacho de una pizzería. Proyecto individual de Desarrollo APP Móviles I (PMY2201), Duoc UC.
+Aplicación Android para la gestión de una pizzería, desarrollada con Kotlin y Jetpack Compose. Permite administrar clientes, productos, pedidos, inventario y repartidores desde una interfaz adaptable.
 
-## Funciones
+## Funcionalidades
 
-- Inicio con indicadores calculados desde los pedidos, los clientes y las existencias.
-- Catálogo visual, selección de pizzas, validación del stock y confirmación con subtotal, descuentos, IVA y notas.
-- Registro y selección de clientes. Alta y seguimiento de repartidores con acceso al marcador telefónico.
-- Pedidos en una Activity dedicada con filtros, cancelación justificada por la etapa del pedido, detalle y opciones para compartir el pedido o exportar el historial en CSV.
-- Despacho al repartidor disponible más cercano y notificaciones locales automáticas al iniciar el reparto y confirmar la entrega.
-- Tema claro u oscuro, con navegación inferior en teléfonos y lateral en ventanas amplias.
+- Catálogo de pizzas y registro de clientes.
+- Creación de pedidos con cálculo de descuentos, IVA y total.
+- Control y reposición de inventario.
+- Seguimiento de pedidos desde su preparación hasta la entrega.
+- Asignación de repartidores según disponibilidad y distancia.
+- Notificaciones locales sobre el estado de los pedidos.
+- Exportación del historial de pedidos en CSV y almacenamiento local.
+- Temas claro y oscuro, con navegación adaptable al tamaño de pantalla.
 
-## Instalación y compilación
+## Tecnologías y arquitectura
 
-1. Descomprime el proyecto y abre la carpeta `semana-8/pizzeria-app` en Android Studio.
-2. Instala Android SDK Platform 37 en SDK Manager. Usa una versión de Android Studio compatible con AGP 9.3.3. El proyecto conserva Gradle Wrapper 9.5.0 y la configuración de JVM del daemon en Java 25. Configura JDK 25 para Gradle si la descarga automática de la toolchain no está disponible.
-3. Sincroniza Gradle con acceso a Google Maven, Maven Central, Gradle Plugin Portal y el servidor de distribuciones de Gradle. Android Studio configura la ubicación del SDK. Para terminal, configura `ANDROID_HOME` o `sdk.dir` en un `local.properties` propio.
-4. Conecta un dispositivo desde API 23 o inicia un AVD reciente. Ejecuta la variante `debug`.
+- Kotlin, Android SDK y Jetpack Compose con Material 3.
+- Arquitectura MVVM, repositorios y corrutinas.
+- Gradle como sistema de compilación.
+- Activities e Intents para la navegación, Services para avisos locales, Content Provider para consultar y compartir pedidos, y Broadcast Receivers para eventos de conectividad y actualización.
 
-En Windows, desde PowerShell en la raíz del proyecto:
+El proyecto se organiza en tres módulos:
+
+| Módulo | Responsabilidad |
+| --- | --- |
+| `app` | Interfaz, ViewModels, almacenamiento local e integración con Android. |
+| `data` | Entidades, repositorios y reglas de negocio. |
+| `utils` | Validaciones y funciones reutilizables. |
+
+## Instalación
+
+1. Abrir `semana-8/pizzeria-app` en Android Studio.
+2. Configurar Android SDK Platform 37 y una versión de Android Studio compatible con AGP 9.3.3. El proyecto utiliza Gradle Wrapper 9.5.0 y JDK 25 para el daemon de Gradle.
+3. Sincronizar Gradle y seleccionar un emulador o dispositivo Android (API 23 o superior).
+4. Ejecutar la configuración `app`.
+
+Para compilar y ejecutar las pruebas desde PowerShell:
 
 ```powershell
-.\gradlew.bat :app:assembleDebug :app:lintDebug :app:testDebugUnitTest
+.\gradlew.bat :app:assembleDebug :app:testDebugUnitTest :app:lintDebug
 .\gradlew.bat :app:connectedDebugAndroidTest
 ```
 
-En macOS o Linux:
+Las pruebas instrumentadas requieren un dispositivo o emulador conectado.
 
-```bash
-./gradlew :app:assembleDebug :app:lintDebug :app:testDebugUnitTest
-./gradlew :app:connectedDebugAndroidTest
-```
+## Uso
 
-El APK de depuración se genera en `app/build/outputs/apk/debug/app-debug.apk`. Usa **Más opciones → Notificaciones** para habilitar los avisos en el dispositivo. Se recomienda un AVD dedicado para la prueba instrumentada del servicio, que concede permiso de notificaciones a la aplicación durante su ejecución.
+Crear un pedido desde el catálogo, seleccionar un cliente y confirmar la compra. Desde la sección Pedidos se puede gestionar la preparación, asignar un repartidor y confirmar la entrega. El inventario y el resumen se actualizan con las operaciones realizadas.
 
-## Flujo de demostración
+La aplicación funciona con almacenamiento local; no requiere un servidor externo.
 
-1. Desde Inicio, pulsa **Nuevo pedido**, agrega una Margarita y selecciona un cliente de demostración o registra uno.
-2. Revisa los importes, añade una nota y confirma. Abre **Ver pedido y despacho**.
-3. Marca el pedido como listo, asigna un repartidor y comprueba el aviso de salida. Abre Repartidores para comprobar la asignación.
-4. Marca el pedido entregado, comprueba el nuevo aviso y vuelve a Repartidores para verificar que quedó disponible.
-5. Cierra el proceso y abre la app otra vez. Comprueba el estado y el saldo de inventario. Usa **Compartir** o la acción **Exportar pedidos a CSV** en la barra de Pedidos.
-
-Para abrir un pedido desde fuera de la app, reemplaza `42` por un número visible en el dispositivo:
-
-```bash
-adb shell am start -a android.intent.action.VIEW -d "pizzeria://pedido/42" com.example.pizzeriaapp
-```
-
-También se admite `pizzeria://pedido?numero=42` y `pizzeria://pedido` para abrir el listado.
-
-## Documentación de entrega
-
-- [Arquitectura y diagnóstico](docs/ARQUITECTURA.md)
-- [Matriz de trazabilidad](docs/TRAZABILIDAD.md)
-- [Plan de pruebas y resultados de la sesión](docs/PRUEBAS.md)
-- [Guía numerada de evidencias](docs/EVIDENCIAS.md)
+## Recursos
 
 Las imágenes del catálogo fueron generadas con IA.
